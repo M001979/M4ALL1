@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Mall - $100K Shopping Challenge</title>
+<style>
+:root{--bg:#0f1220;--card:#181c30;--card2:#20253f;--txt:#eef0ff;--mut:#8f95b8;--acc:#6c5ce7;--grn:#00c48c;--red:#ff5d6c;--gold:#ffc542}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,system-ui,Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+header{position:sticky;top:0;z-index:50;background:#0b0e1bee;backdrop-filter:blur(10px);border-bottom:1px solid #2a3050;padding:10px 14px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;max-width:1300px;margin:auto}
+.logo{font-size:20px;font-weight:800}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--card);border-radius:10px;padding:6px 12px;min-width:110px}
+.stat small{display:block;color:var(--mut);font-size:11px}
+.stat b{font-size:16px}
+.stat.rem b{color:var(--grn)}.stat.sp b{color:var(--gold)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:700;color:#fff;font-size:14px;transition:.15s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.b-bud{background:linear-gradient(135deg,#ffb100,#ff7a00)}
+.b-res{background:var(--red)}
+.b-cart{background:var(--acc)}
+.bar{max-width:1300px;margin:8px auto 0;height:8px;background:#232846;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grn),var(--gold),var(--red));transition:.3s}
+.tools{max-width:1300px;margin:14px auto 0;padding:0 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools input[type=text],.tools select{background:var(--card);border:1px solid #2c3355;color:var(--txt);padding:10px 12px;border-radius:10px;font-size:14px;outline:0}
+.tools input[type=text]{flex:1;min-width:200px}
+.tools label{color:var(--mut);font-size:13px;display:flex;gap:6px;align-items:center}
+.chips{max-width:1300px;margin:10px auto;padding:0 14px;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{background:var(--card);color:var(--mut);white-space:nowrap;padding:7px 12px;border-radius:20px;font-size:13px}
+.chip.on{background:var(--acc);color:#fff}
+main{max-width:1300px;margin:auto;padding:6px 14px 80px}
+.cat{margin:20px 0 10px;font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;border:1px solid transparent;transition:.15s}
+.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.card.no{opacity:.45}
+.em{font-size:44px;text-align:center}
+.nm{font-weight:700;font-size:14px;min-height:36px}
+.pr{color:var(--gold);font-weight:800}
+.add{background:var(--grn);width:100%;padding:8px}
+.card.no .add{background:#444}
+.qty{display:flex;align-items:center;justify-content:space-between;background:var(--card2);border-radius:10px;padding:4px}
+.qty button{background:var(--acc);padding:4px 12px;font-size:16px}
+.drawer{position:fixed;top:0;right:-440px;width:420px;max-width:100%;height:100%;background:#12162a;z-index:100;transition:.3s;display:flex;flex-direction:column;border-left:1px solid #2a3050}
+.drawer.open{right:0}
+.dh{padding:14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a3050;font-weight:800}
+.dh button{background:#333}
+.dl{flex:1;overflow:auto;padding:10px}
+.ci{display:flex;gap:10px;align-items:center;background:var(--card);padding:8px 10px;border-radius:10px;margin-bottom:8px}
+.ci .e{font-size:26px}
+.ci .t{flex:1;font-size:13px}
+.ci .t small{color:var(--mut);display:block}
+.ci button{padding:3px 9px;background:var(--acc)}
+.ci .x{background:var(--red)}
+.df{padding:14px;border-top:1px solid #2a3050;font-size:14px}
+.df div{display:flex;justify-content:space-between;margin:4px 0}
+.df .big{font-size:18px;font-weight:800;color:var(--gold)}
+.modal{position:fixed;inset:0;background:#000a;z-index:200;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.box{background:var(--card);padding:22px;border-radius:16px;width:420px;max-width:100%}
+.box h3{margin-bottom:12px}
+.box input{width:100%;padding:11px;border-radius:10px;border:1px solid #2c3355;background:#0f1220;color:#fff;font-size:16px;margin-bottom:10px}
+.q{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.q button{background:var(--card2)}
+.row{display:flex;gap:8px}
+.row button{flex:1}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;padding:11px 18px;border-radius:12px;z-index:300;opacity:0;pointer-events:none;transition:.3s;font-weight:600}
+#toast.show{opacity:1}
+.empty{text-align:center;color:var(--mut);padding:40px}
+.b-form{background:#2d3561;color:#fff;text-decoration:none;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;display:inline-block}
+.b-form:hover{filter:brightness(1.2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo">🛍️ Dream Mall</div>
+    <div class="stats">
+      <div class="stat"><small>Total Budget</small><b id="sBud">$0</b></div>
+      <div class="stat sp"><small>Kharcha</small><b id="sSp">$0</b></div>
+      <div class="stat rem"><small>Bacha Hua</small><b id="sRem">$0</b></div>
+    </div>
+    <div class="btns">
+      <button class="b-bud" onclick="openBud()">💰 Budget Barhao</button>
+      <button class="b-cart" onclick="toggleCart()">🛒 Cart (<span id="cCnt">0</span>)</button>
+      <button class="b-res" onclick="resetAll()">🔄 Reset</button>
+    </div>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
+</header>
+
+<div class="tools">
+  <input type="text" id="q" placeholder="🔍 Kuch bhi dhoondo... (iPhone, rocket, fan, car)">
+  <select id="sort">
+    <option value="def">Default</option>
+    <option value="lo">Sasta pehle</option>
+    <option value="hi">Mehnga pehle</option>
+    <option value="az">A - Z</option>
+  </select>
+  <label><input type="checkbox" id="aff"> Sirf jo afford kar sakun</label>
+</div>
+<div class="chips" id="chips"></div>
+<main id="main"></main>
+
+<div class="drawer" id="drawer">
+  <div class="dh"><span>🛒 Aapki Shopping</span><button onclick="toggleCart()">✖</button></div>
+  <div class="dl" id="dl"></div>
+  <div class="df">
+    <div><span>Items</span><span id="fItems">0</span></div>
+    <div class="big"><span>Total Kharcha</span><span id="fSp">$0</span></div>
+    <div><span>Bacha Hua Budget</span><span id="fRem">$0</span></div>
+    <div class="row" style="margin-top:10px">
+      <button class="b-bud" onclick="openBud()">💰 Budget Barhao</button>
+      <button class="b-res" onclick="clearCart()">🗑️ Cart Khali</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3>💰 Budget Barhao</h3>
+    <div class="q">
+      <button onclick="addBud(10000)">+$10K</button>
+      <button onclick="addBud(50000)">+$50K</button>
+      <button onclick="addBud(100000)">+$100K</button>
+      <button onclick="addBud(1000000)">+$1M</button>
+      <button onclick="addBud(100000000)">+$100M</button>
+      <button onclick="addBud(1000000000)">+$1B</button>
+    </div>
+    <input type="number" id="custom" placeholder="Apni marzi ki raqam likho (USD)" min="1">
+    <div class="row">
+      <button class="b-bud" onclick="addBud(+document.getElementById('custom').value)">Add Karo</button>
+      <button style="background:#444" onclick="closeBud()">Band Karo</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const RAW = {
+"🚗 Cars":`🚗|Suzuki Alto|9000
+🚗|Suzuki Cultus|12000
+🚗|Honda City|20000
+🚗|Toyota Corolla|22000
+🚗|Honda Civic|25000
+🚗|Kia Sportage|30000
+🚗|Hyundai Tucson|30000
+🛻|Toyota Hilux|35000
+🚙|Ford Mustang|40000
+⚡|Tesla Model 3|40000
+⚡|Tesla Model S|90000
+🚙|Toyota Land Cruiser|90000
+🏎️|BMW M3|80000
+🏎️|Porsche 911|115000
+🚘|Mercedes S-Class|115000
+🏎️|Audi R8|170000
+🏎️|Aston Martin DB11|205000
+🏎️|Lamborghini Huracan|250000
+🏎️|Ferrari F8 Tributo|280000
+🏎️|McLaren 720S|300000
+🚘|Rolls-Royce Phantom|460000
+🏎️|Bugatti Chiron|3000000
+🚌|School Bus|90000
+🚚|Delivery Van|35000
+🏎️|Go-Kart|2500
+🛺|Auto Rickshaw|4500
+🚐|Camper Van|60000`,
+"🏍️ Bikes & Cycles":`🏍️|Honda CD70|1000
+🏍️|Honda 125|1600
+🛵|Vespa Scooter|4500
+🛵|Electric Scooter|600
+🏍️|Yamaha R1|18000
+🏍️|Harley Davidson|20000
+🏍️|Ducati Panigale V4|25000
+🏍️|Kawasaki Ninja H2|30000
+🚲|City Bicycle|300
+🚲|Mountain Bike|900
+🚲|BMX Bike|250
+🚴|Road Racing Bike|2500
+⚡|Electric Bicycle|1500
+🛴|Kick Scooter|80
+🛹|Skateboard|90`,
+"🚀 Aircraft & Space":`🚀|Model Rocket Kit|50
+🚀|Hobby Rocket (high power)|800
+🔭|Telescope|1000
+🛸|Drone DJI Mavic|2000
+🪂|Paraglider|3000
+🪂|Hang Glider|5000
+🎈|Hot Air Balloon|25000
+🛩️|Cessna 172|400000
+🚁|Robinson R44 Helicopter|500000
+🎒|Jetpack|250000
+🛰️|CubeSat Satellite Launch|150000
+🧑‍🚀|Space Tourism Ticket|450000
+✈️|Gulfstream Private Jet|65000000
+🚀|SpaceX Falcon 9 Launch|67000000
+✈️|Boeing 747|150000000
+✈️|Airbus A380|445000000
+🛸|Hoverboard|400
+🪁|Kite|10
+🛩️|RC Airplane|150`,
+"⛵ Boats & Water":`🛶|Kayak|500
+🚤|Jet Ski|12000
+🎣|Fishing Boat|15000
+🚤|Speedboat|50000
+⛵|Sailboat|80000
+🛥️|Luxury Motor Yacht|5000000
+🚢|Mega Yacht|50000000
+🤿|Mini Submarine|2000000
+🚢|Cruise Ship|900000000
+🏄|Surfboard|500
+🤿|Scuba Diving Set|700
+🛟|Life Jacket|30`,
+"📱 Mobile Phones":`📱|Nokia 3310|60
+📱|Tecno Spark|180
+📱|Infinix Hot|200
+📱|Vivo Y Series|300
+📱|Oppo Reno|450
+📱|Xiaomi 14|700
+📱|iPhone SE|430
+📱|iPhone 15|700
+📱|iPhone 16|800
+📱|OnePlus 12|800
+📱|Huawei Mate 60|900
+📱|Google Pixel 9 Pro|1000
+📱|iPhone 16 Pro|1000
+📱|iPhone 16 Pro Max|1199
+📱|Samsung Galaxy S24 Ultra|1300
+📱|Samsung Galaxy Z Fold|1800
+📱|Oppo Find X7|900
+📞|Satellite Phone|1100`,
+"💻 Computers & Apple":`💻|MacBook Air|1100
+💻|MacBook Pro 16|2500
+🖥️|iMac|1300
+🖥️|Mac Studio|2000
+🖥️|Mac Pro|7000
+📲|iPad|350
+📲|iPad Pro|1000
+🥽|Apple Vision Pro|3500
+⌚|Apple Watch Series|400
+⌚|Apple Watch Ultra|800
+🎧|AirPods Pro|250
+🎧|AirPods Max|550
+📺|Apple TV|130
+🔊|HomePod|300
+📍|AirTag|30
+💻|Dell XPS 15|1500
+💻|Lenovo ThinkPad|1400
+💻|ASUS ROG Gaming Laptop|2500
+🖥️|Gaming PC RTX 4090|3500
+🖥️|4K Monitor|400
+⌨️|Mechanical Keyboard|100
+🖱️|Gaming Mouse|50
+🖨️|Printer|150
+🧮|Server Rack|8000
+🍓|Raspberry Pi|60
+💾|External SSD 2TB|150
+🧠|AI Workstation|15000`,
+"⌚ Watches & Jewellery":`⌚|Casio Watch|50
+⌚|Samsung Galaxy Watch|300
+⌚|Fitbit|150
+⌚|Omega Seamaster|6000
+⌚|Rolex Submariner|10000
+⌚|Patek Philippe|35000
+💍|Diamond Ring|10000
+📿|Gold Chain|2000
+🪙|Silver Bar 1kg|900
+🥇|Gold Bar 1kg|75000
+💎|Emerald Necklace|20000
+👑|Pearl Set|3000`,
+"🏠 Home Appliances":`🌀|Table Fan|20
+🌀|Pedestal Fan|40
+🌀|Ceiling Fan|60
+🌀|Exhaust Fan|25
+🌀|Smart Tower Fan|150
+❄️|Air Conditioner|600
+❄️|Refrigerator|900
+🧊|Chest Freezer|400
+🧺|Washing Machine|500
+🍽️|Dishwasher|600
+♨️|Microwave Oven|120
+🍟|Air Fryer|100
+☕|Coffee Machine|300
+🥤|Blender|40
+🍞|Toaster|25
+♨️|Electric Kettle|30
+👔|Clothes Iron|30
+🍚|Rice Cooker|50
+🔥|Induction Cooker|70
+💧|Water Dispenser|150
+🔥|Geyser|200
+♨️|Room Heater|60
+🧹|Vacuum Cleaner|150
+🤖|Robot Vacuum|400
+🌬️|Air Purifier|200
+💦|Dehumidifier|180
+🪡|Sewing Machine|150
+🔋|UPS|150
+⚡|Generator|800
+☀️|Solar Panel|200
+☀️|5kW Solar System|6000
+🔋|Tesla Powerwall|9000
+💨|Wind Turbine|5000
+💡|Smart Bulb|10`,
+"📺 Electronics & Gaming":`📺|55 inch 4K TV|600
+📺|55 inch OLED TV|1500
+📺|85 inch 8K TV|5000
+🎮|PlayStation 5|500
+🎮|Xbox Series X|500
+🎮|Nintendo Switch|300
+🥽|Meta Quest 3|500
+📷|Canon EOS R5|3900
+📷|Sony A7 IV|2500
+📹|GoPro|400
+🎥|Cinema Camera|6000
+📽️|Projector|600
+🔊|Soundbar|300
+🔊|JBL Speaker|150
+🎧|Sony Headphones|350
+🎙️|Podcast Microphone|150
+🔌|Power Bank|30
+📹|CCTV Camera Set|100
+📶|WiFi Router|80
+🛰️|Starlink Dish|600
+📻|Walkie Talkie|40
+📖|Kindle|130
+🕹️|Arcade Machine|2500`,
+"🛋️ Furniture":`🛋️|Sofa Set|800
+🛏️|King Size Bed|1200
+🛏️|Mattress|600
+🍽️|Dining Table|700
+🚪|Wardrobe|500
+🪑|Office Chair|250
+🪑|Gaming Chair|300
+🖥️|Study Desk|200
+📚|Bookshelf|150
+🧶|Carpet|300
+🪟|Curtains|80
+📺|TV Unit|250
+🪔|Chandelier|1500
+🛁|Bathtub|900
+🚿|Shower Set|200
+🪞|Large Mirror|120`,
+"🏰 Real Estate":`🏠|Tiny House|40000
+📦|Container Home|30000
+🌳|Treehouse|15000
+🏞️|5 Marla Plot|40000
+🏪|Shop|100000
+🏢|Apartment|150000
+🏡|3 Bedroom House|250000
+🚜|Farmhouse|300000
+🏘️|Luxury Villa|1000000
+🏙️|Penthouse|2000000
+🌆|Burj Khalifa Apartment|1500000
+🏝️|Private Island|3000000
+🏰|Castle|10000000
+🏨|Boutique Hotel|5000000`,
+"👗 Fashion":`👕|T-Shirt|15
+🧥|Hoodie|50
+👖|Designer Jeans|150
+👟|Adidas Sneakers|120
+👟|Nike Air Jordan|200
+🕶️|Ray-Ban Sunglasses|180
+🧥|Leather Jacket|300
+👔|Formal Suit|600
+👘|Shalwar Kameez|40
+🥻|Sherwani|300
+👰|Wedding Dress|1500
+👜|Gucci Bag|2500
+👜|Hermes Birkin|12000
+👛|Leather Wallet|100
+🧴|Perfume|150
+🎒|Backpack|60
+🧣|Pashmina Shawl|200`,
+"🍔 Food & Drinks":`🍔|Burger|6
+🍕|Pizza|12
+🍛|Biryani Plate|5
+🥩|Steak|40
+🍣|Sushi Platter|60
+🥩|Wagyu Beef 1kg|300
+🥭|Mango Crate|30
+🎂|Birthday Cake|30
+🍦|Ice Cream|4
+☕|Coffee Beans 1kg|25
+🌴|Dates Box|20
+🍫|Chocolate Box|25
+🥜|Dry Fruit Box|50
+🍯|Honey Jar|15
+🍄|Truffles 1kg|4000
+🧂|Saffron 1kg|5000
+🥄|Caviar 1kg|5000
+🧃|Fresh Juice|3`,
+"⚽ Sports & Fitness":`⚽|Football|25
+🏏|Cricket Bat|100
+🏏|Full Cricket Kit|300
+🏀|Basketball Hoop|200
+🎾|Tennis Racket|150
+🥊|Boxing Gloves|60
+🧘|Yoga Mat|25
+🏋️|Dumbbell Set|150
+🏃|Treadmill|800
+💪|Home Gym|5000
+⛳|Golf Club Set|1200
+🎱|Snooker Table|3000
+🏊|Swimming Pool|50000
+⛺|Camping Tent|150
+⛷️|Ski Set|600
+🏓|Table Tennis Table|300
+🏹|Archery Set|200`,
+"🔧 Tools & Heavy Machines":`🔧|Toolbox|200
+🪛|Power Drill|100
+🔥|Welding Machine|400
+🖨️|3D Printer|400
+⚙️|CNC Machine|5000
+🔩|Lathe Machine|3000
+🧱|1000 Bricks|300
+🏗️|Cement 100 Bags|800
+🔩|Steel Rebar 1 Ton|800
+🏗️|Concrete Mixer|2000
+🚜|Tractor|25000
+🏗️|Forklift|25000
+🚛|Cargo Truck|80000
+🚜|JCB Excavator|120000
+🚧|Bulldozer|200000
+🏗️|Tower Crane|300000`,
+"🏥 Health & Education":`🩺|Stethoscope|100
+🔬|Microscope|300
+🩹|First Aid Kit|25
+🦽|Wheelchair|200
+🚑|Ambulance|120000
+🧲|MRI Machine|1500000
+📚|Book Library Set|200
+💻|Online Course|100
+🎓|Harvard 4 Year Degree|320000
+🏫|Build a School|500000
+🏥|Build a Hospital|5000000
+💧|Water Well for Village|5000`,
+"🐾 Animals & Pets":`🐱|Cat|300
+🐶|Dog|500
+🦜|Parrot|800
+🐠|Aquarium|500
+🐓|Hens (10)|60
+🐐|Goat|200
+🐄|Cow|1000
+🐪|Camel|3000
+🐴|Horse|5000
+🐎|Arabian Horse|50000
+🦚|Peacock|300`,
+"🌿 Garden & Outdoor":`🌱|Plants Pack|50
+🔪|Garden Tools Set|100
+🚜|Lawn Mower|300
+🍖|BBQ Grill|400
+🪑|Patio Set|700
+🛝|Swing Set|300
+⛲|Garden Fountain|1500
+🛖|Garden Shed|800
+🌿|Greenhouse|5000
+🛁|Hot Tub|6000`,
+"🧸 Toys & Games":`🧸|Teddy Bear|20
+🧩|Jigsaw Puzzle|20
+♟️|Chess Set|40
+🎲|Board Game|30
+🚗|RC Car|80
+🧱|Big Building Blocks Set|400
+🚂|Model Train Set|300
+🏠|Kids Playhouse|400
+🪀|Yo-Yo|5
+🎈|Party Balloons Pack|10`,
+"✈️ Travel & Experiences":`✈️|Economy Flight Ticket|500
+✈️|First Class Ticket|5000
+🏨|Hotel Night (5 star)|150
+🌍|World Tour|10000
+🏟️|World Cup Final Ticket|3000
+🎬|Movie Ticket|10
+🎢|Theme Park Pass|100
+🏔️|Everest Expedition|60000
+💍|Dream Wedding|50000
+🎤|Private Concert|100000`
+};
+const ITEMS=[];let id=0;
+for(const cat in RAW){RAW[cat].split("\n").forEach(l=>{const p=l.trim().split("|");if(p.length==3)ITEMS.push({id:id++,cat,e:p[0],n:p[1],p:+p[2]})})}
+const CATS=Object.keys(RAW);
+const START=100000;
+let st={budget:START,cart:{}};
+let curCat="All";
+
+try{const s=localStorage.getItem("dreamMall");if(s)st=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem("dreamMall",JSON.stringify(st))}catch(e){}}
+const $=x=>document.getElementById(x);
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+const byId=i=>ITEMS[i];
+function spent(){let s=0;for(const k in st.cart)s+=byId(k).p*st.cart[k];return s}
+function count(){let c=0;for(const k in st.cart)c+=st.cart[k];return c}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+
+function head(){
+  const sp=spent(),rem=st.budget-sp;
+  $("sBud").textContent=fmt(st.budget);$("sSp").textContent=fmt(sp);$("sRem").textContent=fmt(rem);
+  $("cCnt").textContent=count();
+  $("pbar").style.width=Math.min(100,sp/st.budget*100)+"%";
+  $("fItems").textContent=count();$("fSp").textContent=fmt(sp);$("fRem").textContent=fmt(rem);
+}
+
+function chips(){
+  const all=["All",...CATS];
+  $("chips").innerHTML=all.map(c=>`<button class="chip ${c==curCat?"on":""}" onclick="setCat(this.dataset.c)" data-c="${c}">${c==="All"?"🌐 Sab ("+ITEMS.length+")":c}</button>`).join("");
+}
+function setCat(c){curCat=c;chips();render()}
+
+function render(){
+  const q=$("q").value.toLowerCase().trim(),sort=$("sort").value,aff=$("aff").checked;
+  const rem=st.budget-spent();
+  let list=ITEMS.filter(i=>(curCat==="All"||i.cat===curCat)&&(!q||i.n.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q))&&(!aff||i.p<=rem));
+  if(sort==="lo")list.sort((a,b)=>a.p-b.p);
+  else if(sort==="hi")list.sort((a,b)=>b.p-a.p);
+  else if(sort==="az")list.sort((a,b)=>a.n.localeCompare(b.n));
+  if(!list.length){$("main").innerHTML='<div class="empty">😕 Kuch nahi mila. Search badlo ya budget barhao!</div>';return}
+  const groups={};list.forEach(i=>(groups[i.cat]=groups[i.cat]||[]).push(i));
+  const card=i=>{const q=st.cart[i.id]||0,no=i.p>rem;
+    return `<div class="card ${no&&!q?"no":""}"><div class="em">${i.e}</div><div class="nm">${i.n}</div><div class="pr">${fmt(i.p)}</div>`+
+    (q?`<div class="qty"><button onclick="chg(${i.id},-1)">−</button><b>${q}</b><button onclick="chg(${i.id},1)">+</button></div>`:
+    `<button class="add" onclick="chg(${i.id},1)">${no?"Budget kam":"🛒 Khareedo"}</button>`)+`</div>`};
+  if(sort==="def")$("main").innerHTML=Object.keys(groups).map(c=>`<div class="cat">${c}</div><div class="grid">${groups[c].map(card).join("")}</div>`).join("");
+  else $("main").innerHTML=`<div class="grid" style="margin-top:16px">${list.map(card).join("")}</div>`;
+}
+
+function chg(i,d){
+  const it=byId(i),cur=st.cart[i]||0;
+  if(d>0){
+    if(it.p>st.budget-spent()){toast("❌ Budget kam hai! 'Budget Barhao' dabao 💰");return}
+    st.cart[i]=cur+1;
+  }else{
+    if(cur<=1)delete st.cart[i];else st.cart[i]=cur-1;
+  }
+  upd();
+}
+function rm(i){delete st.cart[i];upd()}
+function upd(){save();head();render();cartList()}
+
+function cartList(){
+  const ks=Object.keys(st.cart);
+  $("dl").innerHTML=ks.length?ks.map(k=>{const it=byId(k),q=st.cart[k];
+    return `<div class="ci"><div class="e">${it.e}</div><div class="t">${it.n}<small>${fmt(it.p)} × ${q} = ${fmt(it.p*q)}</small></div><button onclick="chg(${k},-1)">−</button><b>${q}</b><button onclick="chg(${k},1)">+</button><button class="x" onclick="rm(${k})">✖</button></div>`}).join(""):'<div class="empty">Cart khali hai 🛒<br>Kuch khareedo!</div>';
+}
+function toggleCart(){$("drawer").classList.toggle("open")}
+function clearCart(){if(!count())return;st.cart={};upd();toast("🗑️ Cart khali ho gayi")}
+function resetAll(){
+  st={budget:START,cart:{}};
+  curCat="All";$("q").value="";$("sort").value="def";$("aff").checked=false;
+  try{localStorage.removeItem("dreamMall")}catch(e){}
+  $("drawer").classList.remove("open");closeBud();
+  chips();upd();toast("🔄 Reset ho gaya! Budget $100,000 aur cart khali");
+}
+function openBud(){$("modal").classList.add("open");setTimeout(()=>$("custom").focus(),50)}
+function closeBud(){$("modal").classList.remove("open")}
+function addBud(n){
+  if(!n||n<=0||!isFinite(n)){toast("Sahi raqam likho");return}
+  st.budget+=n;$("custom").value="";upd();toast("✅ "+fmt(n)+" budget barh gaya! Total: "+fmt(st.budget));closeBud();
+}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeBud()});
+$("q").addEventListener("input",render);$("sort").addEventListener("change",render);$("aff").addEventListener("change",render);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&$("modal").classList.contains("open"))addBud(+$("custom").value)});
+
+chips();head();render();cartList();
+</script>
+</body>
+</html>
